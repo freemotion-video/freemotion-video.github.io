@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="FreeMotion transfers movement across subjects using a parameter-free motion representation. Explore synchronized video comparisons from the paper.">
+  <meta name="theme-color" content="#f6f5ef">
+  <title>FreeMotion — Do Motion Representations Actually Capture Motion?</title>
+  <link rel="preload" href="assets/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/site.css">
+  <script defer src="assets/scenes.js"></script>
+  <script defer src="assets/site.js"></script>
+</head>
+<body id="top">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="#top" class="wordmark"><span class="motion-mark" aria-hidden="true"><i></i><i></i><i></i></span>FreeMotion</a>
+      <nav aria-label="Main navigation">
+        <a href="#overview">Abstract</a>
+        <a href="#method">Method</a>
+        <a href="#compare">Comparisons</a>
+        <a href="#citation">Citation</a>
+        <a class="code-link" role="link" aria-disabled="true">Code <span>Coming soon</span></a>
+      </nav>
+
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="hero wrap" aria-labelledby="paper-title">
+      <div class="hero-intro">
+        <div>
+          <h1 id="paper-title">Do Motion Representations <em>Actually</em> Capture Motion?</h1>
+          <p class="lede">FreeMotion separates subject movement from camera and background motion, then transfers it to a new subject.</p>
+        </div>
+        <div class="paper-meta">
+          <p class="authors">
+            <span>Rajeev Goel<sup>1</sup></span> <span>Utkarsh Nath<sup>1</sup></span> <span>Utkrisht Nath<sup>2</sup></span>
+            <span>Shrinu Kushagra<sup>3</sup></span> <span>Pavan K. Turaga<sup>1</sup></span> <span>Tejaswi Gowda<sup>1</sup></span>
+          </p>
+          <p class="affiliations"><span><sup>1</sup> Arizona State University</span><span><sup>2</sup> Stanford University</span><span><sup>3</sup> University of Waterloo</span></p>
+          <a class="jump-link" href="#compare">Browse all comparisons <span aria-hidden="true">↓</span></a>
+        </div>
+      </div>
+
+      <section id="showcase" class="player showcase" aria-label="Featured motion transfers">
+        <div class="player-heading">
+          <div>
+            <p class="player-kicker">Featured transfer</p>
+            <h2 class="player-title" aria-live="polite">Flamingo → Heron</h2>
+          </div>
+          <div class="featured-options" role="group" aria-label="Featured examples"></div>
+        </div>
+        <div class="video-grid hero-videos"></div>
+        <div class="playback-mount"></div>
+        <noscript><p>Enable JavaScript to view synchronized teaser playback.</p></noscript>
+      </section>
+    </section>
+
+    <section id="overview" class="research" aria-labelledby="overview-title">
+      <div class="wrap research-inner">
+        <div>
+          <h2 id="overview-title">Abstract</h2>
+          <div class="abstract">
+            <p>Motion transfer extracts a subject’s movement from a source video and applies it to a new subject in a different scene. However, raw video captures apparent motion, superimposing subject kinematics onto camera ego-motion and scene geometry. Existing methods derive driving signals directly from this apparent motion, either explicitly via pixel trajectories and optical flow, or implicitly through neural encoders trained with video-reconstruction objectives that incentivize memorizing camera and appearance cues. Consequently, existing methods fail to learn invariant motion representations, entangling kinematics with non-motion cues and generalizing poorly across novel subjects, viewpoints, and visual domains.</p>
+            <p>To prevent this entanglement by design, we replace learned motion encoders with a parameter-free algebraic representation based on Spatial Semantic Pointers (SSPs). After subtracting estimated camera-induced optical flow to decompose video dynamics into foreground entities, camera motion, and background movement, we normalize sample coordinates within semantic body regions and bind local positions with displacements via circular convolution. These decoupled SSP streams are injected into a frozen video generator through spatially-routed low-rank adapters, preventing cross-subject leakage and enabling independent subject and camera control.</p>
+            <p>Despite requiring zero learnable parameters in the motion encoder, FreeMotion is the only evaluated method to form cohesive, identity- and camera-invariant action clusters. Paired with Wan2.2-5B, FreeMotion sets a new state of the art in motion fidelity across DAVIS-30, MTBench-500, and MoveBench, reducing DAVIS-30 trajectory error by 45.1% over DisMo while improving zero-shot cross-subject transfer direction accuracy by 40.6% over DisMo and more than doubling transfer selectivity over What Moves.</p>
+          </div>
+          <a class="inline-link" href="paper.pdf">Read the full paper <span aria-hidden="true">↗</span></a>
+        </div>
+        <dl class="findings" aria-label="Highlights from the paper">
+          <div><dt>0</dt><dd>trainable parameters in the motion encoder</dd></div>
+          <div><dt>45.1<span>%</span></dt><dd>lower DAVIS-30 trajectory error than DisMo with Wan2.2-5B</dd></div>
+          <div><dt>3</dt><dd>motion fidelity benchmarks led by FreeMotion with Wan2.2-5B</dd></div>
+        </dl>
+      </div>
+    </section>
+
+    <section id="method" class="wrap paper-figures" aria-label="Research figures">
+      <article>
+        <div class="section-heading">
+          <div>
+            <p class="kicker"><span aria-hidden="true"></span>Method</p>
+            <h2>FreeMotion pipeline</h2>
+          </div>
+        </div>
+        <figure class="paper-figure">
+          <img src="assets/pipeline.webp" width="2480" height="1627" alt="FreeMotion separates entity, background, and camera motion, encodes each stream with Spatial Semantic Pointers, and routes the resulting tokens to a frozen video generator." loading="lazy">
+          <figcaption>Geometry-aware decomposition separates the three motion streams. FreeMotion then binds local positions and displacements with Spatial Semantic Pointers and routes the resulting motion tokens through per-patch adapters.</figcaption>
+        </figure>
+      </article>
+      <article id="clustering">
+        <div class="section-heading">
+          <div>
+            <p class="kicker"><span aria-hidden="true"></span>Representation analysis</p>
+            <h2>Action clustering</h2>
+          </div>
+        </div>
+        <figure class="paper-figure">
+          <img src="assets/clustering.webp" width="2480" height="716" alt="Four UMAP plots compare FreeMotion, DisMo, What Moves, and V-JEPA 2.1 for drinking, eating, jumping, running, and walking." loading="lazy">
+          <figcaption>Joint UMAP projections of 500 IARD clips and 260 HMDB-51 clips across five actions. FreeMotion forms cohesive action clusters across both datasets, with overlap between the similar motions of eating and drinking.</figcaption>
+        </figure>
+      </article>
+    </section>
+
+    <section id="benchmarks" class="benchmarks wrap" aria-labelledby="benchmarks-title">
+      <div class="section-heading">
+        <div>
+          <p class="kicker"><span aria-hidden="true"></span>Quantitative results</p>
+          <h2 id="benchmarks-title">Motion fidelity and transfer</h2>
+        </div>
+      </div>
+      <p class="benchmark-intro">All five methods use the LTX-Video-2B backbone. HMF stands for Harmonic Motion Fidelity.</p>
+      <div class="benchmark-grid">
+        <article class="benchmark-card">
+          <div class="benchmark-heading">
+            <h3>DAVIS-30</h3>
+            <span>HMF ↑</span>
+          </div>
+          <dl class="benchmark-scores" aria-label="Harmonic Motion Fidelity on LTX-Video-2B">
+            <div style="--score: 86.8%"><dt>FreeMotion</dt><dd>0.868</dd></div>
+            <div style="--score: 83.7%"><dt>DisMo</dt><dd>0.837</dd></div>
+            <div style="--score: 80.8%"><dt>What Moves</dt><dd>0.808</dd></div>
+            <div style="--score: 71.2%"><dt>Motion Prompting</dt><dd>0.712</dd></div>
+            <div style="--score: 79.2%"><dt>V-JEPA 2.1</dt><dd>0.792</dd></div>
+          </dl>
+        </article>
+        <article class="benchmark-card">
+          <div class="benchmark-heading">
+            <h3>MTBench-500</h3>
+            <span>HMF ↑</span>
+          </div>
+          <dl class="benchmark-scores" aria-label="Harmonic Motion Fidelity on LTX-Video-2B">
+            <div style="--score: 89.7%"><dt>FreeMotion</dt><dd>0.897</dd></div>
+            <div style="--score: 86.4%"><dt>DisMo</dt><dd>0.864</dd></div>
+            <div style="--score: 86.8%"><dt>What Moves</dt><dd>0.868</dd></div>
+            <div style="--score: 85.5%"><dt>Motion Prompting</dt><dd>0.855</dd></div>
+            <div style="--score: 85.1%"><dt>V-JEPA 2.1</dt><dd>0.851</dd></div>
+          </dl>
+        </article>
+        <article class="benchmark-card">
+          <div class="benchmark-heading">
+            <h3>MoveBench</h3>
+            <span>HMF ↑</span>
+          </div>
+          <dl class="benchmark-scores" aria-label="Harmonic Motion Fidelity on LTX-Video-2B">
+            <div style="--score: 91.3%"><dt>FreeMotion</dt><dd>0.913</dd></div>
+            <div style="--score: 88.4%"><dt>DisMo</dt><dd>0.884</dd></div>
+            <div style="--score: 89.2%"><dt>What Moves</dt><dd>0.892</dd></div>
+            <div style="--score: 85.4%"><dt>Motion Prompting</dt><dd>0.854</dd></div>
+            <div style="--score: 88.1%"><dt>V-JEPA 2.1</dt><dd>0.881</dd></div>
+          </dl>
+        </article>
+        <article class="benchmark-card">
+          <div class="benchmark-heading">
+            <h3>Cross-subject transfer</h3>
+            <span>Direction accuracy ↑</span>
+          </div>
+          <dl class="benchmark-scores" aria-label="Direction accuracy on LTX-Video-2B">
+            <div style="--score: 64.8%"><dt>FreeMotion</dt><dd>0.648</dd></div>
+            <div style="--score: 49.1%"><dt>DisMo</dt><dd>0.491</dd></div>
+            <div style="--score: 39.7%"><dt>What Moves</dt><dd>0.397</dd></div>
+            <div style="--score: 42.9%"><dt>Motion Prompting</dt><dd>0.429</dd></div>
+            <div style="--score: 32.5%"><dt>V-JEPA 2.1</dt><dd>0.325</dd></div>
+          </dl>
+        </article>
+      </div>
+    </section>
+
+    <section id="compare" class="comparisons wrap" aria-labelledby="compare-title">
+      <div class="section-heading">
+        <div>
+          <p class="kicker"><span aria-hidden="true"></span>Qualitative results</p>
+          <h2 id="compare-title">Video comparisons</h2>
+        </div>
+        <p>Choose an example to watch the source, FreeMotion, and baselines play in sync.</p>
+      </div>
+      <div class="gallery-layout">
+        <aside class="example-picker" aria-label="Example selector">
+          <div class="picker-heading">
+            <strong>Examples</strong>
+            <span id="example-count"></span>
+          </div>
+          <div class="example-list" role="group" aria-label="Choose an example"></div>
+        </aside>
+        <article id="selected-comparison" class="player compare-player" aria-labelledby="selected-comparison-title">
+          <div class="player-heading">
+            <h3 class="player-title" id="selected-comparison-title" aria-live="polite"></h3>
+            <p class="seed"></p>
+          </div>
+          <div class="playback-mount"></div>
+          <div class="video-grid compare-videos"></div>
+        </article>
+      </div>
+      <noscript><p>Enable JavaScript to view synchronized video comparisons.</p></noscript>
+    </section>
+
+    <section id="citation" class="wrap citation" aria-labelledby="citation-title">
+      <div>
+        <p class="kicker"><span aria-hidden="true"></span>Reference</p>
+        <h2 id="citation-title">Cite the paper</h2>
+      </div>
+      <div class="citation-card">
+        <div class="citation-toolbar"><span>BibTeX</span><button type="button" class="copy-button">Copy BibTeX</button></div>
+        <pre id="bibtex" tabindex="0"><code>@unpublished{goel_freemotion,
+  title = {Do Motion Representations Actually Capture Motion?},
+  author = {Goel, Rajeev and Nath, Utkarsh and Nath, Utkrisht and
+            Kushagra, Shrinu and Turaga, Pavan K. and Gowda, Tejaswi},
+  note = {Manuscript}
+}</code></pre>
+        <span class="copy-status sr-only" role="status"></span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a href="#top" class="wordmark"><span class="motion-mark" aria-hidden="true"><i></i><i></i><i></i></span>FreeMotion</a>
+      <a href="#top">Back to top <span aria-hidden="true">↑</span></a>
+    </div>
+  </footer>
+
+  <template id="playback-template">
+    <div class="playback">
+      <button type="button" class="play-toggle" aria-label="Play">
+        <i class="play-icon" aria-hidden="true"></i><span>Play</span>
+      </button>
+      <input class="timeline" type="range" aria-label="Playback position" min="0" max="1" step="0.001" value="0">
+      <p class="time" aria-hidden="true">0.00 / 0.00 s</p>
+      <label class="speed"><span class="sr-only">Playback speed</span>
+        <select aria-label="Playback speed">
+          <option value="0.25">0.25×</option>
+          <option value="0.5">0.5×</option>
+          <option value="1" selected>1×</option>
+        </select>
+      </label>
+    </div>
+    <p class="player-status sr-only" role="status"></p>
+  </template>
+</body>
+</html>
+
