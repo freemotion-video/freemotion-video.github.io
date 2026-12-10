@@ -2,7 +2,6 @@ const scenes = [
   {
     "k": "01",
     "cap": "Flamingo → Heron",
-    "seed": 1,
     "ar": 1.8182,
     "rows": [
       [
@@ -34,7 +33,6 @@ const scenes = [
   {
     "k": "02",
     "cap": "Horse jump → Fox",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -66,7 +64,6 @@ const scenes = [
   {
     "k": "03",
     "cap": "Walking → Astronaut",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -98,7 +95,6 @@ const scenes = [
   {
     "k": "04",
     "cap": "Gull → Hen",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -130,7 +126,6 @@ const scenes = [
   {
     "k": "05",
     "cap": "Push-up → Gorilla",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -162,7 +157,6 @@ const scenes = [
   {
     "k": "06",
     "cap": "Push-up → Woman",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -194,7 +188,6 @@ const scenes = [
   {
     "k": "07",
     "cap": "Flamingo → Egret",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -226,7 +219,6 @@ const scenes = [
   {
     "k": "08",
     "cap": "Flamingo → Heron",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -258,7 +250,6 @@ const scenes = [
   {
     "k": "09",
     "cap": "Horse jump → Cartoon fox",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -290,7 +281,6 @@ const scenes = [
   {
     "k": "10",
     "cap": "Gull → Hen",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -322,7 +312,6 @@ const scenes = [
   {
     "k": "11",
     "cap": "Speedboat → Dolphin",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -354,7 +343,6 @@ const scenes = [
   {
     "k": "12",
     "cap": "Skateboarding → Robot",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -386,7 +374,6 @@ const scenes = [
   {
     "k": "13",
     "cap": "Skateboarding → Robot (beach)",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -418,7 +405,6 @@ const scenes = [
   {
     "k": "14",
     "cap": "Skateboarding → Robot (forest)",
-    "seed": 1,
     "ar": 1.8182,
     "rows": [
       [
@@ -450,7 +436,6 @@ const scenes = [
   {
     "k": "15",
     "cap": "Skateboarding → Robot (city)",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -482,7 +467,6 @@ const scenes = [
   {
     "k": "16",
     "cap": "Flamingo → Egret",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -514,7 +498,6 @@ const scenes = [
   {
     "k": "17",
     "cap": "Goat → Snow leopard",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -546,7 +529,6 @@ const scenes = [
   {
     "k": "18",
     "cap": "Horse jump → Pickup truck",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -578,7 +560,6 @@ const scenes = [
   {
     "k": "19",
     "cap": "Gull → Pigeon",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -610,7 +591,6 @@ const scenes = [
   {
     "k": "20",
     "cap": "Skateboarding → Robot",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -642,7 +622,6 @@ const scenes = [
   {
     "k": "21",
     "cap": "Flamingo → Stork",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -674,7 +653,6 @@ const scenes = [
   {
     "k": "22",
     "cap": "Dog → Fox",
-    "seed": 0,
     "ar": 1.8182,
     "rows": [
       [
@@ -706,7 +684,6 @@ const scenes = [
   {
     "k": "23",
     "cap": "Hand → Puppet",
-    "seed": null,
     "ar": 1.5,
     "rows": [
       [
@@ -758,7 +735,6 @@ const scenes = [
   {
     "k": "24",
     "cap": "Jumping jacks → Superhero",
-    "seed": null,
     "ar": 1.5,
     "rows": [
       [
@@ -810,7 +786,6 @@ const scenes = [
   {
     "k": "25",
     "cap": "Lighthouse → Tower",
-    "seed": null,
     "ar": 1.8182,
     "rows": [
       [
@@ -842,7 +817,6 @@ const scenes = [
   {
     "k": "26",
     "cap": "Highway → Night race",
-    "seed": null,
     "ar": 1.8182,
     "rows": [
       [

@@ -221,7 +221,6 @@ featuredPlayer.show(scenes[0], true);
 const comparison = document.getElementById("selected-comparison");
 const comparisonPlayer = createPlayer(comparison, false);
 const exampleList = document.querySelector(".example-list");
-const seed = comparison.querySelector(".seed");
 const captionCounts = new Map();
 const captionPositions = new Map();
 let selectedExample;
@@ -241,8 +240,6 @@ for (const scene of scenes) {
     selectedExample?.setAttribute("aria-pressed", "false");
     selectedExample = button;
     button.setAttribute("aria-pressed", "true");
-    seed.hidden = scene.seed === null;
-    seed.textContent = seed.hidden ? "" : `Seed ${scene.seed}`;
     comparisonPlayer.show({ ...scene, cap: caption });
   });
   button.className = "example-button";

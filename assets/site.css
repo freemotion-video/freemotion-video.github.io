@@ -143,7 +143,6 @@ h1 em { color: var(--olive); }
 .compare-player { padding: 0 13px 13px; }
 .compare-player .player-heading { padding: 13px 1px 10px; }
 .compare-player .playback { padding: 4px 0 12px; }
-.seed { color: #b5bfb0; font-size: 11px; white-space: nowrap; }
 .compare-videos { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
 .compare-videos .video-tile figcaption { min-height: 31px; font-size: 11px; }
 
