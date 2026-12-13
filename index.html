@@ -67,7 +67,7 @@
             <p>To prevent this entanglement by design, we replace learned motion encoders with a parameter-free algebraic representation based on Spatial Semantic Pointers (SSPs). After subtracting estimated camera-induced optical flow to decompose video dynamics into foreground entities, camera motion, and background movement, we normalize sample coordinates within semantic body regions and bind local positions with displacements via circular convolution. These decoupled SSP streams are injected into a frozen video generator through spatially-routed low-rank adapters, preventing cross-subject leakage and enabling independent subject and camera control.</p>
             <p>Despite requiring zero learnable parameters in the motion encoder, FreeMotion is the only evaluated method to form cohesive, identity- and camera-invariant action clusters. Paired with Wan2.2-5B, FreeMotion sets a new state of the art in motion fidelity across DAVIS-30, MTBench-500, and MoveBench, reducing DAVIS-30 trajectory error by 45.1% over DisMo while improving zero-shot cross-subject transfer direction accuracy by 40.6% over DisMo and more than doubling transfer selectivity over What Moves.</p>
           </div>
-          <a class="inline-link" href="paper.pdf">Read the full paper <span aria-hidden="true">↗</span></a>
+          <a class="inline-link" href="https://arxiv.org/abs/2612.16199">Read the full paper <span aria-hidden="true">↗</span></a>
         </div>
         <dl class="findings" aria-label="Highlights from the paper">
           <div><dt>0</dt><dd>trainable parameters in the motion encoder</dd></div>
